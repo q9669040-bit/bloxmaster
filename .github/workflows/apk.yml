@@ -21,6 +21,11 @@ jobs:
           cp index.html www/
           npx cap init "Blox Master" uz.q9669040.bloxmaster --web-dir www
           npx cap add android
+      - name: Ikonka qo'yish
+        run: |
+          mkdir assets
+          cp logo.png assets/logo.png
+          npx --yes @capacitor/assets@3 generate --android
       - name: APK yig'ish
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v6
